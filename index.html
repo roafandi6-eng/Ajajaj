@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Bot WA Otomatis - Toko Penjualan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #075E54 0%, #128C7E 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+        .header {
+            background: #075E54;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+        .header p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+        .wa-badge {
+            background: #25D366;
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            margin-top: 10px;
+        }
+        .produk-list {
+            padding: 20px;
+        }
+        .produk-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .produk-item:last-child {
+            border-bottom: none;
+        }
+        .produk-info h3 {
+            font-size: 1.1rem;
+            color: #1e293b;
+        }
+        .produk-info p {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+        .harga {
+            font-weight: bold;
+            color: #075E54;
+            font-size: 1.1rem;
+        }
+        .btn-order {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: 0.2s;
+        }
+        .btn-order:hover {
+            background: #075E54;
+            transform: scale(0.96);
+        }
+        .faq-section {
+            padding: 0 20px 20px 20px;
+        }
+        .faq-item {
+            background: #f1f5f9;
+            border-radius: 16px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .faq-item:hover {
+            background: #e2e8f0;
+        }
+        .faq-question {
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .wa-icon {
+            color: #25D366;
+            font-size: 1.2rem;
+        }
+        .nomor-wa {
+            background: #f1f5f9;
+            padding: 15px 20px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.85rem;
+            color: #475569;
+        }
+        .tombol-wa-utama {
+            display: block;
+            background: #25D366;
+            color: white;
+            text-align: center;
+            padding: 16px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin: 20px;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(37,211,102,0.3);
+        }
+        .tombol-wa-utama:hover {
+            background: #075E54;
+            transform: scale(0.98);
+        }
+        footer {
+            text-align: center;
+            color: white;
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 20px;
+        }
+        @media (max-width: 480px) {
+            .produk-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .btn-order {
+                align-self: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <div class="header">
+            <h1>🛍️ Juragan Store</h1>
+            <p>Klik tombol WhatsApp • Pesan otomatis langsung terkirim</p>
+            <div class="wa-badge">⚡ Balasan otomatis ke WhatsApp</div>
+        </div>
+
+        <!-- Daftar Produk -->
+        <div class="produk-list">
+            <h2 style="margin-bottom: 15px; color: #1e293b;">📦 Produk Kami</h2>
+            
+            <div class="produk-item">
+                <div class="produk-info">
+                    <h3>👟 Sepatu Sneakers</h3>
+                    <p>Ukuran 36-44 | Ready Stock</p>
+                </div>
+                <div class="harga">Rp299.000</div>
+                <button class="btn-order" data-produk="Sepatu Sneakers" data-harga="299000">Pesan via WA</button>
+            </div>
+
+            <div class="produk-item">
+                <div class="produk-info">
+                    <h3>🎒 Tas Ransel Premium</h3>
+                    <p>Anti air | Banyak kantong</p>
+                </div>
+                <div class="harga">Rp185.000</div>
+                <button class="btn-order" data-produk="Tas Ransel Premium" data-harga="185000">Pesan via WA</button>
+            </div>
+
+            <div class="produk-item">
+                <div class="produk-info">
+                    <h3>🧥 Jaket Hoodie</h3>
+                    <p>Bahan tebal | Size L, XL</p>
+                </div>
+                <div class="harga">Rp159.000</div>
+                <button class="btn-order" data-produk="Jaket Hoodie" data-harga="159000">Pesan via WA</button>
+            </div>
+
+            <div class="produk-item">
+                <div class="produk-info">
+                    <h3>⌚ Jam Tangan Sport</h3>
+                    <p>Water resistant | Garansi 1 tahun</p>
+                </div>
+                <div class="harga">Rp450.000</div>
+                <button class="btn-order" data-produk="Jam Tangan Sport" data-harga="450000">Pesan via WA</button>
+            </div>
+        </div>
+
+        <!-- FAQ / Pertanyaan Cepat -->
+        <div class="faq-section">
+            <h2 style="margin-bottom: 15px; color: #1e293b;">❓ Pertanyaan Cepat</h2>
+            
+            <div class="faq-item" data-pesan="Halo, saya mau lihat daftar produk lengkap. Bisa dikirimkan katalognya?">
+                <span class="faq-question">📋 Lihat Katalog Produk</span>
+                <span class="wa-icon">💬</span>
+            </div>
+
+            <div class="faq-item" data-pesan="Halo, saya mau tanya cara order dan pembayarannya bagaimana?">
+                <span class="faq-question">📦 Cara Order & Pembayaran</span>
+                <span class="wa-icon">💬</span>
+            </div>
+
+            <div class="faq-item" data-pesan="Halo, ongkir ke Jakarta berapa? Dan estimasi sampai berapa hari?">
+                <span class="faq-question">🚚 Cek Ongkir</span>
+                <span class="wa-icon">💬</span>
+            </div>
+
+            <div class="faq-item" data-pesan="Halo, apakah ada promo atau diskon bulan ini?">
+                <span class="faq-question">🎉 Info Promo</span>
+                <span class="wa-icon">💬</span>
+            </div>
+
+            <div class="faq-item" data-pesan="Halo, saya mau tanya stok produk. Apakah Sepatu Sneakers ukuran 40 masih ada?">
+                <span class="faq-question">📊 Cek Stok Produk</span>
+                <span class="wa-icon">💬</span>
+            </div>
+
+            <div class="faq-item" data-pesan="Halo, saya mau komplain pesanan. Bisa dibantu admin?">
+                <span class="faq-question">📞 Hubungi Admin</span>
+                <span class="wa-icon">💬</span>
+            </div>
+        </div>
+
+        <!-- Tombol WA Utama -->
+        <a href="#" id="waUtama" class="tombol-wa-utama" target="_blank">
+            💬 Chat WhatsApp Sekarang
+        </a>
+
+        <div class="nomor-wa">
+            📱 Nomor WhatsApp Toko: <strong>0812-3456-7890</strong><br>
+            Klik tombol di atas untuk chat otomatis
+        </div>
+    </div>
+    <footer>
+        ⚡ Sistem balasan otomatis | Pesan akan terisi otomatis di WhatsApp
+    </footer>
+</div>
+
+<script>
+    // GANTI DENGAN NOMOR WHATSAPP ANDA (pakai kode negara, tanpa tanda +)
+    // Contoh: 6281234567890 (62 adalah kode Indonesia)
+    const NOMOR_WHATSAPP = "6281234567890";  // <-- GANTI INI DENGAN NOMOR WA ANDA
+    
+    // Fungsi untuk membuat link WhatsApp dengan pesan otomatis
+    function buatLinkWA(pesan) {
+        // Encode pesan untuk URL
+        let pesanEncoded = encodeURIComponent(pesan);
+        return `https://wa.me/${NOMOR_WHATSAPP}?text=${pesanEncoded}`;
+    }
+    
+    // Format pesan untuk pemesanan produk
+    function buatPesanPemesanan(namaProduk, harga) {
+        let hargaFormat = "Rp" + harga.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        return `Halo Kak, saya ingin memesan *${namaProduk}* dengan harga ${hargaFormat}.
+
+Data pemesan:
+Nama: 
+Alamat lengkap: 
+No HP: 
+Ukuran (jika ada): 
+
+Mohon konfirmasi total + ongkir. Terima kasih! 🙏`;
+    }
+    
+    // Format pesan default untuk tombol utama
+    function pesanDefault() {
+        return `Halo Admin! Saya tertarik belanja di Juragan Store.
+
+Saya ingin tanya:
+1. Daftar produk terbaru
+2. Harga dan stok
+3. Cara order & pembayaran
+
+Mohon infonya ya. Terima kasih 😊`;
+    }
+    
+    // Update semua tombol dan link dengan nomor WA yang benar
+    function updateSemuaTombol() {
+        // Tombol order produk
+        const tombolPesan = document.querySelectorAll('.btn-order');
+        tombolPesan.forEach(btn => {
+            const produk = btn.getAttribute('data-produk');
+            const harga = btn.getAttribute('data-harga');
+            const pesan = buatPesanPemesanan(produk, harga);
+            const linkWA = buatLinkWA(pesan);
+            
+            // Buat link baru atau update href
+            const link = document.createElement('a');
+            link.href = linkWA;
+            link.target = "_blank";
+            link.style.textDecoration = "none";
+            link.style.display = "inline-block";
+            
+            // Ganti tombol dengan link
+            btn.parentNode.insertBefore(link, btn);
+            link.appendChild(btn);
+        });
+        
+        // FAQ items
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const pesan = item.getAttribute('data-pesan');
+            const linkWA = buatLinkWA(pesan);
+            
+            // Buat link
+            const link = document.createElement('a');
+            link.href = linkWA;
+            link.target = "_blank";
+            link.style.textDecoration = "none";
+            link.style.color = "inherit";
+            link.style.display = "block";
+            
+            // Ganti item dengan link
+            item.parentNode.insertBefore(link, item);
+            link.appendChild(item);
+        });
+        
+        // Tombol WA utama
+        const waUtama = document.getElementById('waUtama');
+        const pesan = pesanDefault();
+        waUtama.href = buatLinkWA(pesan);
+    }
+    
+    // Jalankan saat halaman siap
+    document.addEventListener('DOMContentLoaded', function() {
+        updateSemuaTombol();
+        
+        // Tampilkan peringatan jika nomor masih default
+        if (NOMOR_WHATSAPP === "6281234567890") {
+            console.log("⚠️ JANGAN LUPA GANTI NOMOR WHATSAPP! Buka file HTML dan cari const NOMOR_WHATSAPP");
+        }
+    });
+</script>
+</body>
+</html>
